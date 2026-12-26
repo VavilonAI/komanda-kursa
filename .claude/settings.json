@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|Read|Grep|Glob|Write|Edit|NotebookEdit|WebFetch|WebSearch",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "h=\"${CLAUDE_PROJECT_DIR}/.claude/hooks/zaslon.py\"; [ -f \"$h\" ] && command -v python3 >/dev/null || exit 0; python3 -I \"$h\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}
